@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brew Haven Café | Premium Artisanal Coffee</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "background": "#fcf9f8",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#f7decc",
+                        "secondary-fixed-dim": "#d9c2b1",
+                        "primary": "#25160e",
+                        "inverse-primary": "#dec1b3",
+                        "surface-container": "#f0eded",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#4f4540",
+                        "surface-variant": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "tertiary": "#1b1915",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#544437",
+                        "outline-variant": "#d3c3bd",
+                        "primary-fixed": "#fbdcce",
+                        "on-tertiary-fixed": "#1d1b17",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#aa9084",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline": "#81756f",
+                        "on-primary-fixed": "#281810",
+                        "on-background": "#1c1b1b",
+                        "primary-container": "#3c2a21",
+                        "secondary-container": "#f7decc",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-container": "#99958e",
+                        "primary-fixed-dim": "#dec1b3",
+                        "tertiary-container": "#302e29",
+                        "secondary": "#6d5b4d",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-container": "#736153",
+                        "surface-tint": "#705a4f",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "tertiary-fixed": "#e7e2da",
+                        "on-tertiary-fixed-variant": "#494641",
+                        "tertiary-fixed-dim": "#cbc6be",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#25190e",
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary-fixed-variant": "#574238",
+                        "inverse-surface": "#313030"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["EB Garamond"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["EB Garamond"],
+                        "display-lg": ["EB Garamond"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "1.5", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .star-filled { font-variation-settings: 'FILL' 1; }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        
+        .ambient-shadow { box-shadow: 0 10px 40px rgba(60, 42, 33, 0.08); }
+        
+        .glass-overlay {
+            background: linear-gradient(180deg, rgba(252, 249, 248, 0) 0%, rgba(252, 249, 248, 0.9) 100%);
+        }
+        
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(211, 195, 189, 0.3);
+        }
+        
+        @keyframes scroll-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .animate-scroll { animation: scroll-bounce 2s infinite; }
+
+        .masonry-item { break-inside: avoid; margin-bottom: 24px; }
+        .masonry-grid { column-count: 1; column-gap: 24px; }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+
+        .slider-track { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .accordion-content { transition: max-height 0.3s ease-out, opacity 0.3s ease-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-item.active .accordion-content { max-height: 500px; opacity: 1; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .minimal-input {
+            background: transparent; border: none; border-bottom: 1px solid theme('colors.outline-variant');
+            padding-left: 0; padding-right: 0; border-radius: 0; color: theme('colors.on-surface');
+            transition: border-color 0.3s ease;
+        }
+        .minimal-input:focus { outline: none; box-shadow: none; border-bottom-color: theme('colors.primary'); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sticky Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm transition-all duration-300" id="navbar">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md text-primary dark:text-primary-fixed tracking-tight hover:opacity-80 transition-opacity" href="#">Brew Haven Café</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#about">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#menu">Menu</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#gallery">Gallery</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#testimonials">Testimonials</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Shopping Cart" class="text-primary hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button aria-label="Login" class="text-primary hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 hidden md:block">
+<span class="material-symbols-outlined">login</span>
+</button>
+<button aria-label="Menu" class="md:hidden text-primary" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/30 z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent z-20"></div>
+<img class="w-full h-full object-cover object-center" data-alt="Cinematic cafe interior at golden hour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVzXSvgLHBPDii4NsRYcTRm36SA4LtJ67V923dRXqoS2ninM4vro_MI3jN31XmOwLn7HLFoxFP-h5uIMEFtM5dW8MCpecmuKAF4htsSQc_x7_rsUzPaqfZFZ4V7LzX77W11H25VyjjqtFpBGTPrMQNoMBoiDDl-H60numVLphFVN8sYY7hQH0uNaGWPB5Z3poLR6mXr9FHXH2b70AqqH7BKGqdmfVGFhgtMkjQ-bAqwTzTthxlLUlqnfYCQ0dIYIfzt0vnDARVK1g"/>
+</div>
+<div class="relative z-30 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center pt-20">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-6 drop-shadow-lg fade-in-up visible">
+            Every Cup Tells a Story.
+        </h1>
+<p class="font-title-lg text-title-lg text-inverse-on-surface mb-10 max-w-2xl drop-shadow-md fade-in-up visible" style="transition-delay: 150ms;">
+            Fresh Coffee • Handmade Desserts • Cozy Atmosphere
+        </p>
+<div class="flex flex-col sm:flex-row gap-4 fade-in-up visible" style="transition-delay: 300ms;">
+<a class="inline-flex items-center justify-center px-8 py-4 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest rounded transition-transform hover:-translate-y-1 hover:shadow-lg" href="#menu">View Menu</a>
+<a class="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-inverse-on-surface text-inverse-on-surface font-label-sm text-label-sm uppercase tracking-widest rounded transition-all hover:bg-inverse-on-surface/10 hover:-translate-y-1 backdrop-blur-sm" href="#reservation">Reserve Table</a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 flex flex-col items-center opacity-80 hover:opacity-100 transition-opacity cursor-pointer animate-scroll" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+<span class="font-label-sm text-label-sm text-on-primary uppercase tracking-widest mb-2 drop-shadow-md">Scroll</span>
+<span class="material-symbols-outlined text-on-primary drop-shadow-md">arrow_downward</span>
+</div>
+</header>
+<!-- About Us Section -->
+<section class="py-24 md:py-32 bg-surface" id="about">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center max-w-3xl mx-auto mb-20 fade-in-up">
+<span class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-widest mb-4 block">Our Story</span>
+<h2 class="font-display-lg-mobile md:font-headline-md text-display-lg-mobile md:text-headline-md text-primary mb-6">The Ritual of a Perfect Pour</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Born from a passion for patience and craftsmanship, Brew Haven is a sanctuary for the discerning palate. We believe that true luxury lies in the quiet moments of connection over a meticulously crafted beverage.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-unit md:gap-gutter">
+<div class="md:col-span-7 h-[400px] md:h-[600px] rounded-xl overflow-hidden relative fade-in-up ambient-shadow group">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Expert barista pouring latte art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWKZgnixoxxG-jh95OT7BDiOSlBcdnJoDeEPm-oWuVQUNiauTapshrfttMZ2slmYaL2xF3HeoYeVmXb0x6jKHotYOxVXIkRpTDAuCeTzknN9qtntZ_9WqbfhKitkDY0Mc8UfGMcdhS9ZUNWq4r8G610T9sF_FQNSrt2CF-JUBsjJnG5P5mh0U8hetO0ENAwk9COcmRzahCq_Z2jqdRSYU0CMfTYvh6wCdorYvQNniuwGZzMZdW_TCMyiLnAgr4moWQwNIa2mjgGBc"/>
+</div>
+<div class="md:col-span-5 flex flex-col justify-center bg-surface-container-low rounded-xl p-8 md:p-12 fade-in-up ambient-shadow">
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">psychiatry</span>
+<h3 class="font-title-lg text-title-lg text-primary mb-3">Our Mission</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">To cultivate an atmosphere of immediate calm and sensory indulgence, where every guest can escape the noise and savor the present moment.</p>
+</div>
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">visibility</span>
+<h3 class="font-title-lg text-title-lg text-primary mb-3">Our Vision</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">To redefine the coffee experience through uncompromising quality, ethical sourcing, and a dedication to the artistry of hospitality.</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-tertiary text-on-tertiary rounded-xl p-8 flex flex-col justify-between min-h-[300px] fade-in-up ambient-shadow">
+<div>
+<h4 class="font-title-lg text-title-lg mb-2">Organic Origins</h4>
+<p class="font-body-md text-body-md text-tertiary-fixed opacity-80">We source only the finest, ethically grown organic beans from single-origin farms, ensuring a pure flavor profile in every cup.</p>
+</div>
+<div class="flex flex-wrap gap-2 mt-6">
+<span class="inline-block px-3 py-1 bg-surface/10 text-on-tertiary rounded-full font-label-sm text-[10px] tracking-wider uppercase border border-white/20">Fair Trade</span>
+<span class="inline-block px-3 py-1 bg-surface/10 text-on-tertiary rounded-full font-label-sm text-[10px] tracking-wider uppercase border border-white/20">Single Origin</span>
+</div>
+</div>
+<div class="md:col-span-8 h-[300px] rounded-xl overflow-hidden relative fade-in-up ambient-shadow group">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Minimalist cafe seating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_n6ot_Uc2ENxOmtEoWqpIck6KLex8QK6Nt8rkP-LYI1lSbWEjenTywv1v54O4caLX8QOXF80jQBUxPYd685ZfS6fXoa-986eXID56KYJGBMDRc4gKerbKq45fuG8EFQ_XwfOo5zpFNmY_bwo8mKHqM6BlmMKw_5FdGdD7gC6vDNMcEZchwGZtK5B3I1cKYPJZtRstqNq73bTYwZmyXNo67SRSMSJ-N2gFTS7zbtpG4tcoVSDXf5zFMcwCYIBTqI_eHOy4QFS8aJA"/>
+<div class="absolute bottom-0 left-0 w-full p-6 glass-overlay z-20">
+<h4 class="font-title-lg text-title-lg text-primary">A Space to Breathe</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Menu Section -->
+<section class="py-24 bg-surface-container-lowest" id="menu">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 max-w-2xl mx-auto fade-in-up">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Curated Offerings</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Elevate your daily ritual with our meticulously crafted beverages and treats.</p>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-4 mb-12 pb-4 border-b border-outline-variant/30 fade-in-up">
+<button class="whitespace-nowrap px-6 py-3 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider transition-all">Coffee</button>
+<button class="whitespace-nowrap px-6 py-3 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-wider transition-all">Cold Drinks</button>
+<button class="whitespace-nowrap px-6 py-3 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-wider transition-all">Desserts</button>
+<button class="whitespace-nowrap px-6 py-3 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-primary font-label-sm text-label-sm uppercase tracking-wider transition-all">Breakfast</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Menu Item 1 -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/20 ambient-shadow hover:-translate-y-2 transition-transform duration-300 fade-in-up">
+<div class="relative h-64 overflow-hidden">
+<img alt="Classic Espresso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYz7ODkhdRjwXGM6WdFZAfqnQWfC2CS3YbKazbI2yjoPC60A0XBlcano5LoChCy5xKCk8qJCii4AHaY6Pm_QC8y5PhIEE3cp18GhH5jN9EZCKfT26NFPbk7BPK2E0--3OZ__6KML1LXWT1X3gh9sflH0faCi5tDjj6zpcNOgx9G4WeKOut5BA6td-Tuxez2r278D9pVYMiPD0gSYu0pq4evDzEoeZa3g1S5-zgFd6AuP0K4J8lCJVfsd7KjC_4qUqVLBB0icfkC9o"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Classic Espresso</h3>
+<span class="font-title-lg text-title-lg text-secondary">$4.50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A bold, concentrated shot of our signature house blend with a rich, velvety crema.</p>
+<button class="w-full py-3 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors rounded-lg font-label-sm text-label-sm uppercase tracking-wider">Add to Cart</button>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/20 ambient-shadow hover:-translate-y-2 transition-transform duration-300 fade-in-up" style="transition-delay: 100ms;">
+<div class="relative h-64 overflow-hidden">
+<img alt="Vanilla Bean Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcdt9_MhJOHTbB3_dOkMWQtc-M9UsKhsVCY0_opylwLppzNZRrXxHy2jrmOqxHOwxs_HHILtJquKdmGPT0QYtvsv_di5-FbAblw8oRqY3eRqCy3Jl92W88gv9Z_YXzxORDETUmF6QstsJIZzhiqyP811fEGEcBtSWYNPM_PTtDTqpQjbeIcLUc4AE7khO_VH_D9tc51R-qgUqIcCdnjUa65yodad2-WUzm4b7i3sSvumXMrWrDwVsFC9JFr1i51aYchhJpxUxowac"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full font-label-sm text-label-sm">Bestseller</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Vanilla Bean Latte</h3>
+<span class="font-title-lg text-title-lg text-secondary">$6.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Smooth espresso combined with steamed milk and infused with Madagascar vanilla.</p>
+<button class="w-full py-3 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors rounded-lg font-label-sm text-label-sm uppercase tracking-wider">Add to Cart</button>
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/20 ambient-shadow hover:-translate-y-2 transition-transform duration-300 fade-in-up" style="transition-delay: 200ms;">
+<div class="relative h-64 overflow-hidden">
+<img alt="Artisan Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG3mmRabnQkmBOgiYYaOS-9ipiAKSIx-lWk9Wo6h0EAADVy3O3etcb4diO2bT5xx40S3uyk6CoZryU4h9RYNJqVojVm4oT8MihuWThKe5dxs42JfRi3hRe0_ZiUxzpv4c9TKbXt-2_53LVeex4fQRo9ereV0HyMYZYBpcZefIlZinigmhvlgQ4SnNoRiao_nrPy9oKk8AAMkP8CmLfXCF2lX_P_g9AfFPwDAPgvgeiadxtwMaNzHTHwd8GF8oWkJfSmQBntU5Bkeo"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-lg text-title-lg text-primary">Artisan Cheesecake</h3>
+<span class="font-title-lg text-title-lg text-secondary">$7.50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Classic creamy New York style cheesecake with a seasonal mixed berry reduction.</p>
+<button class="w-full py-3 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-colors rounded-lg font-label-sm text-label-sm uppercase tracking-wider">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Special Offers Section -->
+<section class="py-24 bg-surface" id="offers">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4 mb-10 fade-in-up">
+<h2 class="font-headline-md text-headline-md text-primary">Exclusive Offers</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/40"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative rounded-2xl overflow-hidden h-[400px] ambient-shadow group fade-in-up">
+<img alt="Morning Ritual Combo" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB-XEaq7pTfDN6nPKnKuZWwfiCbW9YfGKArHx-qlYRz7tc-X1fW9UJuoFT3aKGASLTLC5Pj8JcrwrUpssx10RpUUDfmOAuAQ2-zvoTDoLj_jqHJgTOVlc15oRFyOTpIR1WResGB5mwngu3rVTrvKa8OvLpfpA6ZuMdVgvjNoUywM57nwTPZORc_cae4PIiL4f57jluWqvWcFpHPCcQzuJ4vpgGrJm7ZuzbD9uiDIOLhgu35CH7SA0QKcMIjkEtGe02YQ5Fu2V98r0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent"></div>
+<div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
+<span class="inline-block px-4 py-1.5 rounded-full mb-4 w-max border border-white/20 text-white font-label-sm uppercase tracking-wider bg-white/10 backdrop-blur-sm">Weekend Special</span>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-white mb-2">The Morning Ritual Combo</h3>
+<p class="font-body-lg text-white/80 max-w-md mb-6">Enjoy two artisanal coffees and any fresh pastry for a curated weekend start.</p>
+<div class="flex items-center gap-4">
+<button class="px-6 py-3 bg-white text-primary rounded font-label-sm uppercase tracking-wider hover:bg-surface-variant transition-colors">Claim Offer</button>
+<span class="font-title-lg text-white">Only $14</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 h-[400px] fade-in-up" style="transition-delay: 150ms;">
+<div class="flex-1 relative rounded-2xl overflow-hidden ambient-shadow bg-secondary-container border border-outline-variant/20 flex flex-col justify-center p-8">
+<h4 class="font-title-lg text-on-secondary-container mb-2">Happy Hour Pour</h4>
+<p class="font-body-md text-on-secondary-container/80 mb-4">50% off all cold brew and iced teas from 3 PM to 5 PM.</p>
+<a class="font-label-sm text-on-secondary-container uppercase tracking-wider flex items-center gap-1 hover:opacity-70" href="#">Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="flex-1 relative rounded-2xl overflow-hidden ambient-shadow bg-surface-container-low border border-dashed border-outline p-6 flex items-center justify-between">
+<div>
+<div class="font-label-sm text-primary uppercase tracking-widest mb-1">Buy 1 Get 1</div>
+<h4 class="font-headline-md text-primary leading-tight">Espresso Mondays</h4>
+</div>
+<div class="text-center">
+<div class="bg-primary text-on-primary px-3 py-1 rounded font-mono text-sm mb-2">BOGO24</div>
+<span class="text-[10px] uppercase text-on-surface-variant tracking-widest">Tap to copy</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-24 bg-surface" id="gallery">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Visual Harmony</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">A curated glimpse into our space, our craft, and shared moments.</p>
+</div>
+<div class="masonry-grid fade-in-up">
+<div class="masonry-item group overflow-hidden rounded-xl relative">
+<img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Macro latte art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYh_rhOnAReJO4e0SRGGjuRiZpi4f-DQ0_QcshuspWnNxAOIZRfs4aBgKMlr9CqqYjoAeJMU5jJ6Yq9Iz6JW-5s8iMiGnOMCJlttJ2UTN__EFn5ucFndqSVdkB9IkhKi0BzW4aukX6XMPP-HrBUNt1o3dbRPJNFbME5jfKJ2OYMhQjV8P1mJsl_jit8LPMcc13SqTIcFS2OqX2gK7dEMR6RuIbEza4GR5tl99if8UDGy9cjcjSV69ISXbrQax2O_p0gQW4WY7IjHo"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">visibility</span>
+</div>
+</div>
+<div class="masonry-item group overflow-hidden rounded-xl relative">
+<img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Cafe interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaQ9rgUyXaNED8eAglfVIeTRdhyU5IhaW9K1o9THnYMatyFSLYj-QqsMXcBk3j7y7YjZPMDViHnGpR0vwMdu4FpHIKfdtaZ_M4BPWav3Z8grP37pdehzMiGY1w71QYoFSvdO6mMTMDmVOv25jhrKKEFPb9Hn9mcsOL8j3Rn_kJuA5BZqAlHRmR2AaTWlVTU1Dd1Kc7L-l_LoQWuegzgev-SusUKmMXOq0P6LWz9EYbbc0HHd-BkYQjSq-g0rfQxVJVHj8JrLvrulo"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">visibility</span>
+</div>
+</div>
+<div class="masonry-item group overflow-hidden rounded-xl relative">
+<img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Artisanal pastry" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVl3gRu1SHnyyh1MWYZdi1noQn4X85LCA7p8JRKEyzhXcmXFge6kXSbGhFmJnToYHJepE6MUC6OUA18lvNWomikHqZA5F0jcL2Lg8Ooalsj_EdP0ArCl8scxV6n1qttfwJsPT2sOLtpDa4HjWFx08u1xsIqmufbCrz_8wuxizfrs-g94EKc2QFhMDyM_3T6adtdW2dl-KQfev2SDEizsuCmN2VLdPixTh30IglOJFvnjQ5KIsW2N8vIlR4eB8X8sUBrgnI9ExYAt4"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">visibility</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Statistics Section -->
+<section class="py-32 relative overflow-hidden" id="stats">
+<div class="absolute inset-0 bg-primary">
+<div class="bg-cover bg-center w-full h-full opacity-20 mix-blend-overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCj3_r1YB0O7NsFsHBHkfbSLu4wE8SeytnlULPJEQTLbefud0RE1cZL_SPT0neMcKIrmDVB9PdiPJmdKmPRCTZtmyR57B17nD9Uh0ydGbyOHchZ796JgJHtfOAY2rGD8acNDi5ZBZhP_qWXooVFQLDnnFN5QZUtoEEeOEbvtM3wnudUXbehp-BGvsqeOLNBCnfT_hIAUQcBIS7iuBnh5Fb52pLnh6g6G3nTELevogH2NumkzaV9hja63PJp99fX49JH3MjEsMF7N4M')"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center divide-x-0 md:divide-x divide-outline-variant/20">
+<div class="flex flex-col items-center p-4 fade-in-up">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed mb-2 counter" data-target="5000">0</span>
+<span class="font-label-sm text-surface-variant uppercase tracking-widest">+ Happy Customers</span>
+</div>
+<div class="flex flex-col items-center p-4 fade-in-up" style="transition-delay: 100ms;">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed mb-2 counter" data-target="120">0</span>
+<span class="font-label-sm text-surface-variant uppercase tracking-widest">+ Coffee Varieties</span>
+</div>
+<div class="flex flex-col items-center p-4 fade-in-up" style="transition-delay: 200ms;">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed mb-2 counter" data-target="15">0</span>
+<span class="font-label-sm text-surface-variant uppercase tracking-widest">+ Baristas</span>
+</div>
+<div class="flex flex-col items-center p-4 fade-in-up" style="transition-delay: 300ms;">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary-fixed mb-2 counter" data-target="10">0</span>
+<span class="font-label-sm text-surface-variant uppercase tracking-widest">Years Experience</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-24 bg-surface" id="testimonials">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Haven Moments</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Hear from our discerning guests about their experiences finding quiet luxury.</p>
+</div>
+<div class="relative overflow-hidden rounded-xl glass-panel ambient-shadow p-8 md:p-12 fade-in-up">
+<div class="slider-track" id="testimonialTrack">
+<div class="w-full flex-shrink-0 px-4 md:px-12 flex flex-col items-center text-center">
+<img class="w-24 h-24 rounded-full object-cover mb-6 border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ0M2DNSrhHuUYFgfPqseQCvYkE71oZfzytICmuUvc1TQcvh6QehWm8BEaC71bvpWJpLwZjo6CoZPL69JYsL3IB4c0c94Y-cG4l_6o-sMMOKxbOWjSN-Yyv-nI7xmC0t7qCxKabLJlKqaVSD3a3VgZEJ3VTogBhoUREJWGz3XxDsAEzTT5g89lIQ8pntgRto_9LdZLVToO2HYBnYFUBi-X0GfPIkc2gBCx652J2xdPilApZCx6xxxYk1KnqJIIYNfddWHO4cFesto"/>
+<div class="flex gap-1 mb-4 text-primary">
+<span class="material-symbols-outlined star-filled">star</span>
+<span class="material-symbols-outlined star-filled">star</span>
+<span class="material-symbols-outlined star-filled">star</span>
+<span class="material-symbols-outlined star-filled">star</span>
+<span class="material-symbols-outlined star-filled">star</span>
+</div>
+<p class="font-body-lg italic text-on-surface mb-6 max-w-3xl">"The attention to detail here is unparalleled. From the precise temperature of the pour-over to the serene atmosphere, it's a true retreat."</p>
+<h4 class="font-title-lg text-primary">Eleanor Vance</h4>
+<p class="font-label-sm text-on-surface-variant mt-1">Local Artisan</p>
+</div>
+</div>
+<div class="flex justify-center gap-4 mt-12">
+<button class="w-12 h-12 rounded-full flex items-center justify-center border border-outline-variant text-primary hover:bg-surface-container transition-colors" id="prevBtn">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full flex items-center justify-center bg-primary text-on-primary hover:opacity-90 transition-colors" id="nextBtn">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation Form Section -->
+<section class="py-24 bg-surface" id="reservation">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-gutter items-center">
+<div class="space-y-8 pr-0 md:pr-12 fade-in-up">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary mb-4">Reserve Your Table</h2>
+<p class="font-body-lg text-on-surface-variant">Secure a quiet corner for your morning ritual or an afternoon meeting.</p>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<input class="w-full minimal-input py-3" placeholder="Full Name" type="text"/>
+<input class="w-full minimal-input py-3" placeholder="Email Address" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<input class="w-full minimal-input py-3 text-on-surface-variant" type="date"/>
+<input class="w-full minimal-input py-3 text-on-surface-variant" type="time"/>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-sm py-5 rounded uppercase tracking-widest hover:opacity-90 transition-colors">Confirm Reservation</button>
+</form>
+</div>
+<div class="h-[500px] rounded-xl overflow-hidden fade-in-up" style="transition-delay: 200ms;">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8WjawWxkSP76VxGid7SOq_1QN-CUb2sd-fUEp271Yce-NDxEaLtDW0LtMEbU7PXOgqAC3ejjP2259K4sMD4U6CMk93P7OW45pV0lvvkg0vVSBPPoOvLtmPOcir27hT3vJqRhtVUhBKWGr2wiX0DQ1DAzJSxUfy0XDhZ-CcIZnr5jGSmT1C5VpgHGA_lRgoBe9tKTlS3MfhFktNyVdLeNzGiVTbYkP0jHhavoYlp2qjkjjf-rWxrbi8blDhH-z3iJXPYHTZfAKzwA"/>
+</div>
+</div>
+</section>
+<!-- Blog (Brew Journal) Section -->
+<section class="py-24 bg-surface" id="blog">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 fade-in-up">
+<div class="max-w-xl">
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary mb-4">The Journal</h2>
+<p class="font-body-lg text-on-surface-variant">Explorations into the art of brewing and the philosophy of patience.</p>
+</div>
+<a class="font-label-sm text-primary flex items-center gap-2 hover:opacity-80 transition-opacity uppercase tracking-widest" href="#">View All Articles <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<article class="group cursor-pointer fade-in-up">
+<div class="rounded-xl h-64 overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCul7YEIrehErzbtLE_P8bY-BjOqhThUpfOplxtDU81qU7EpUjfomXFaOGn0fs9k9rW6l_20uxQLv-JnI8Kdo7P5f8lOtriEcLdx2pRlZpmyXJ_D_NO04YR06uRDdCHmF7p53qS5n8exutMeYWhPYRAj29lazb3BkzSao6FCepAXDw8e3bugsYSJrA3DbICWBVR-Sw_2bbcfBpcNwbti6jji3E10Eo_Curep6u4SqU5dsYQM2VRwz9k30heTyZoGUeJ5m4u1E9bxsk"/>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="bg-tertiary text-on-tertiary font-label-sm text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">Guide</span>
+</div>
+<h3 class="font-title-lg text-primary mb-2 group-hover:text-secondary transition-colors">Mastering the Pour-Over</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Discover how controlling variables can alter the flavor profile of your morning cup.</p>
+</article>
+<article class="group cursor-pointer fade-in-up" style="transition-delay: 100ms;">
+<div class="rounded-xl h-64 overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCYZT5ZnwAJSKH0MOe5_R6zwmLGfMMlOeun2GwIKfVHEPnG-9RY39esZoie9nHjWSMQnuPrv-0mQX7kIFr8jDqmeRz553Fz-RjUynsp6cwbPFQEPJzyg87o_fRQIv2LTZCv580yy7UZXDO3wgX6Rt4xNAgi_-5htDHMWKWVxalkBQxDIbSC4HzaPwx4m5c9KFXymZkff1MWaxyIGAgulV1iDRHOyIMQ5ErLhjEku05KzkrYnOIR1uLVuo6_LiHN66iLshxpKr9aXA"/>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="bg-tertiary text-on-tertiary font-label-sm text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">Ritual</span>
+</div>
+<h3 class="font-title-lg text-primary mb-2 group-hover:text-secondary transition-colors">The Perfect Espresso</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Understanding the balance required to extract the elusive 'God Shot'.</p>
+</article>
+<article class="group cursor-pointer fade-in-up" style="transition-delay: 200ms;">
+<div class="rounded-xl h-64 overflow-hidden mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHfTOortEZPIapRTJGlTu8UFTBDwgZlK7yY2ywJ3DRCigRj_OgoLGMGzZX_2uPWAzNvXvg0m_eMxBgOW-R7BGU3tiYMF4auJ9WhaY_EyUGvsi_iHgH4HrttOcWgKq0pmN2OB8nDGooPReoMqptnLJYMA1HBad1Ge-nHwL_xhNT9f1L7GILIbn14zL-HC320KrGoGWRjgH74H5TSoMdKm1ki5Cwwy4RZ2Cw6IDjMiI3Xcgtc_uxRhcnImqFfubpspPWh9lx3Biafmk"/>
+</div>
+<div class="flex gap-2 mb-3">
+<span class="bg-tertiary text-on-tertiary font-label-sm text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">Origins</span>
+</div>
+<h3 class="font-title-lg text-primary mb-2 group-hover:text-secondary transition-colors">High Altitudes of Yirgacheffe</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-2">Explore the floral and citrus notes of Ethiopia's most celebrated region.</p>
+</article>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 bg-surface" id="faq">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary mb-4">Curious Minds</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Everything you need to know about your experience at Brew Haven.</p>
+</div>
+<div class="max-w-3xl mx-auto space-y-4 fade-in-up">
+<div class="accordion-item border-b border-outline-variant/30 pb-4 active">
+<button class="w-full text-left flex justify-between items-center py-4 font-title-lg text-on-surface focus:outline-none group">
+<span>Do you offer takeaway options?</span>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300 text-primary">keyboard_arrow_down</span>
+</button>
+<div class="accordion-content">
+<p class="font-body-md text-on-surface-variant pt-2 pb-4">Yes, all of our coffee beverages and a curated selection of pastries are available for takeaway in our eco-friendly, heat-retaining cups.</p>
+</div>
+</div>
+<div class="accordion-item border-b border-outline-variant/30 pb-4">
+<button class="w-full text-left flex justify-between items-center py-4 font-title-lg text-on-surface focus:outline-none group">
+<span>Can I reserve a table for work or meetings?</span>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300 text-primary">keyboard_arrow_down</span>
+</button>
+<div class="accordion-content">
+<p class="font-body-md text-on-surface-variant pt-2 pb-4">We offer reserved seating in our "Quiet Room" for focused work. Please book via our reservation form above.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-surface-container-low" id="contact">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<div class="space-y-12 fade-in-up">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary mb-6">Find Your Haven</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">Visit us for a moment of calm and a touch of quiet luxury.</p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div><h4 class="font-title-lg text-on-surface mb-1">Address</h4><p class="font-body-md text-on-surface-variant">124 Artisan Ave, Seattle, WA 98101</p></div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">schedule</span>
+<div><h4 class="font-title-lg text-on-surface mb-1">Hours</h4><p class="font-body-md text-on-surface-variant">Mon - Fri: 7:00 AM - 7:00 PM<br/>Sat - Sun: 8:00 AM - 8:00 PM</p></div>
+</div>
+</div>
+</div>
+<div class="h-64 rounded-xl overflow-hidden shadow-sm border border-outline-variant/20 relative bg-surface-dim">
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-4xl">map</span></div>
+</div>
+</div>
+<div class="glass-panel p-8 md:p-12 rounded-xl shadow-lg relative overflow-hidden fade-in-up" style="transition-delay: 200ms;">
+<h3 class="font-headline-md text-primary mb-8">Send a Message</h3>
+<form class="space-y-8">
+<div class="space-y-6">
+<div class="relative">
+<input class="peer w-full bg-transparent border-0 border-b-2 border-outline-variant/50 focus:border-primary text-on-surface placeholder-transparent focus:ring-0 py-2 font-body-md" id="contact-name" placeholder="Name" type="text"/>
+<label class="absolute left-0 -top-3.5 text-on-surface-variant font-label-sm transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary" for="contact-name">Your Name</label>
+</div>
+<div class="relative">
+<textarea class="peer w-full bg-transparent border-0 border-b-2 border-outline-variant/50 focus:border-primary text-on-surface placeholder-transparent focus:ring-0 py-2 font-body-md resize-none" id="contact-message" placeholder="Message" rows="4"></textarea>
+<label class="absolute left-0 -top-3.5 text-on-surface-variant font-label-sm transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary" for="contact-message">Your Message</label>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-sm py-4 rounded uppercase tracking-wider hover:opacity-90 transition-colors" type="button">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest w-full py-16 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto mb-16">
+<div class="col-span-1 flex flex-col items-start space-y-6">
+<span class="font-headline-md text-primary">Brew Haven Café</span>
+<p class="font-body-md text-on-surface-variant max-w-xs">Crafting moments of quiet luxury through exceptional coffee and serene spaces.</p>
+<div class="flex gap-4">
+<a class="font-label-sm text-primary hover:text-secondary uppercase tracking-widest" href="#">IG</a>
+<a class="font-label-sm text-primary hover:text-secondary uppercase tracking-widest" href="#">FB</a>
+<a class="font-label-sm text-primary hover:text-secondary uppercase tracking-widest" href="#">X</a>
+</div>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<h4 class="font-title-lg text-primary mb-2">Explore</h4>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#menu">Menu</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#gallery">Gallery</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<h4 class="font-title-lg text-primary mb-2">Connect</h4>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#testimonials">Testimonials</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#blog">Blog</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#faq">FAQ</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<h4 class="font-title-lg text-primary mb-2">The Journal</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Subscribe for seasonal notes and exclusive offerings.</p>
+<form class="flex flex-col gap-3">
+<input class="w-full bg-surface/50 border border-outline-variant/50 rounded px-4 py-3 font-body-md" placeholder="Email Address" type="email"/>
+<button class="bg-primary text-on-primary font-label-sm py-3 rounded uppercase tracking-wider hover:opacity-90 transition-colors" type="button">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="max-w-container-max mx-auto pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-on-surface-variant">© 2024 Brew Haven Café. Crafted for the discerning palate.</p>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-sm uppercase tracking-widest group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<span>Top</span>
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-y-1 transition-transform">arrow_upward</span>
+</button>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Intersection Observer for fade animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-surface/80', 'bg-surface/95');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-surface/95', 'bg-surface/80');
+            }
+        });
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const speed = 200;
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 10);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        // Accordion logic
+        document.querySelectorAll('.accordion-item button').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(other => other.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Anchor Link Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

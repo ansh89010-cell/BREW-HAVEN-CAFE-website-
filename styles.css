@@ -1,0 +1,155 @@
+/* Custom CSS for Brew Haven Café */
+
+/* Material Symbol Icon Tweaks */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.star-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400;
+}
+
+/* Smooth Scroll Behaviour */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #fcf9f8;
+}
+::-webkit-scrollbar-thumb {
+    background: #d3c3bd;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #81756f;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Fade-in & Slide-up Animations for Scroll Observer */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Subtle Hero Image Zoom Animation */
+@keyframes subtleZoom {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.08);
+    }
+}
+.animate-subtle-zoom {
+    animation: subtleZoom 20s infinite alternate ease-in-out;
+}
+
+/* Ambient Box Shadow */
+.ambient-shadow {
+    box-shadow: 0 12px 40px -10px rgba(60, 42, 33, 0.08);
+}
+
+.ambient-shadow:hover {
+    box-shadow: 0 20px 48px -12px rgba(60, 42, 33, 0.14);
+}
+
+/* Dialog Backdrop Customizations */
+dialog::backdrop {
+    background: rgba(15, 10, 8, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Slide-in Animation for Cart Drawer Dialog */
+dialog.cart-modal[open] > div {
+    animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Modal Popup Scale Animation */
+dialog[open]:not(.cart-modal):not(#lightbox-modal) > div {
+    animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Active State for Menu Filter Buttons */
+.menu-filter-btn.active {
+    background-color: #25160e !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(37, 22, 14, 0.2);
+}
+
+/* Toast Notifications Animation */
+.toast-msg {
+    animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-msg.toast-out {
+    animation: toastOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+}
+
+/* Accordion Animation */
+.accordion-content {
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
